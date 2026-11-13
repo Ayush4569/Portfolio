@@ -2,6 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
+import { ContactSection } from "@/components/contact-section";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
@@ -106,25 +107,59 @@ export default function Page() {
         </div>
       </section>
       <section id="experience">
-        <div className="flex flex-col gap-y-1">
+        <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade inView={true}>
-            <h2 className="text-2xl font-bold text-center ">Experience</h2>
+            <h2 className="text-xl font-bold">Experience</h2>
           </BlurFade>
-          <div className="flex flex-col">
-            {DATA.work.map(({ company, position, responsibilty }, index) => (
-              <div
-                key={index}
-                className="w-full border rounded-lg p-6 bg-gray-800 text-gray-100 outline-dotted shadow-md hover:shadow-lg transition-shadow"
-              >
-                <h3 className="text-xl font-bold">{company} - June&apos;25 to Dec&apos;25</h3>
-                <Badge className="mt-1">Remote</Badge>
-                <div className="mt-2">
-                  <Badge > {position}</Badge>
+          <div className="flex flex-col gap-y-3">
+            {DATA.work.map((work, index) => (
+              <BlurFade key={`${work.company}-${index}`} inView={true}>
+                <div className="w-full rounded-xl border bg-card p-4 sm:p-5 text-card-foreground shadow-sm transition hover:shadow-md hover:border-primary/40">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-semibold text-base sm:text-lg tracking-tight">
+                        {work.company}
+                      </h3>
+                      {work.badges?.map((badge, i) => (
+                        <Badge key={i} variant="secondary" className="text-xs">
+                          {badge}
+                        </Badge>
+                      ))}
+                    </div>
+                    <div className="text-xs sm:text-sm font-medium tabular-nums text-muted-foreground">
+                      {work.start} - {work.end}
+                    </div>
+                  </div>
+
+                  <div className="text-sm font-medium text-foreground/90 mt-1">
+                    {work.title}
+                  </div>
+
+                  <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {work.description}
+                  </p>
+
+                  {work.highlights && (
+                    <ul className="mt-2.5 space-y-1.5 list-disc list-outside ml-4 text-xs sm:text-sm text-muted-foreground">
+                      {work.highlights.map((highlight, hIndex) => (
+                        <li key={hIndex} className="leading-relaxed">
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {work.technologies && (
+                    <div className="mt-3 flex flex-wrap gap-1">
+                      {work.technologies.map((tech) => (
+                        <Badge key={tech} variant="outline" className="text-[10px] sm:text-xs">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <p className="mt-1">
-                  {responsibilty}
-                </p>
-              </div>
+              </BlurFade>
             ))}
           </div>
         </div>
@@ -134,9 +169,9 @@ export default function Page() {
           <BlurFade inView={true}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-flex items-center rounded-md border px-3 py-1 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80">
+                <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                   Proof of Work
-                </div>
+                </span>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   Check out my latest work
                 </h2>
@@ -164,30 +199,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade inView={true}>
-            <div className="space-y-3">
-              <div className="inline-flex items-center rounded-md border px-3 py-1 text-sm font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80">
-                Contact
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get in Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a dm{" "}
-                <Link
-                  href={DATA.contact.social.LinkedIn.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  with a direct question on LinkedIn
-                </Link>{" "}
-                and I&apos;ll respond whenever I can.
-              </p>
-            </div>
-          </BlurFade>
-        </div>
-      </section>
+      <ContactSection />
     </main>
   );
 }

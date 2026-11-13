@@ -9,7 +9,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/navi+mumbai",
   description: "Curious learner with strong interest in building clean and scalable web applications.",
   summary:
-    "I'm Ayush Mishra, an undergraduate IT engineering student at RAIT and a full-stack developer passionate about crafting end-to-end web products. I love building scalable, user-centric applications that blend clean interfaces with resilient backend systems. From designing intuitive frontends to architecting robust infrastructure, I care deeply about performance, maintainability, and creating software that delivers real value.",
+    "I’m Ayush, a full-stack developer and IT undergraduate at RAIT, Mumbai. I like building the parts of an app that users never see but always notice when they break: background jobs, real-time updates, authentication, and payments. I mostly work with TypeScript, Node.js, and Next.js. I care about clean code and apps that keep working when things go wrong ",
   avatarUrl: "/photo.png", // Replace with your profile image
   skills: [
     "React.js",
@@ -60,10 +60,33 @@ export const DATA = {
 
   work: [
     {
-      company: "Urban sabzi",
-      position: "Full-stack developer",
-      responsibilty: "As a Full-Stack Developer, I’ve been responsible for delivering end-to-end features crafting clean, intuitive, and responsive user interfaces while building secure, scalable, and maintainable backend systems. I work closely with designers and product teams to turn ideas into seamless digital experiences, implementing RESTful APIs, authentication systems, and efficient database structures for both website and mobile application. "
-    }
+      company: "Urban Sabzi",
+      href: "#",
+      badges: ["Remote"],
+      location: "Remote",
+      title: "Full-Stack Developer",
+      start: "June 2025",
+      end: "March 2026",
+      description:
+        "Designed and implemented core engineering solutions to optimize logistics, order processing, and internal operational workflows.",
+      highlights: [
+        "Designed and implemented a geolocation-based order clustering system using the Google Maps API, reducing average delivery time by 20% and supporting 10 orders per dispatch cycle.",
+        "Translated complex business requirements into technical solutions by optimizing route grouping, reducing redundant dispatch operations, and streamlining last-mile delivery workflows to improve operational performance and throughput.",
+        "Collaborated with team members to implement robust coding standards and conducted regular code reviews, ensuring high-quality, maintainable, and consistent application code.",
+        "Provided ongoing technical support by testing and validating API performance using Postman, ensuring seamless integration and resolving functional issues for internal stakeholders.",
+      ],
+      technologies: [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "AWS",
+        "Google Maps API",
+        "Postman",
+        "REST APIs",
+      ],
+    },
   ],
   education: [
     {
@@ -93,12 +116,48 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Snipnote",
-      href: "https://snipnote-v1.vercel.app",
-      dates: "Nov 2025 - Jan 2025",
+      title: "PulseWatch",
+      href: "https://pulse-watch-hq.vercel.app",
+      dates: "Feb 2026",
       active: true,
       description:
-        "A full-stack AI-powered PDF summarization platform that enables users to upload PDF'S and instantly receive structured, easy-to-digest summaries generated using LLM-driven prompts, significantly improving document comprehension speed. The platform features secure, scalable authentication with cookie-based JWT (access and refresh tokens), backend-managed session persistence, and cross-domain deployment. Performance and user experience were optimized using React Query to reduce redundant network calls, and Razorpay Subscriptions was integrated for payments, delivering a production-ready stack",
+        "A production-grade uptime and incident monitoring platform. Features automated HTTP/HTTPS health checks via an autonomous BullMQ background worker, real-time WebSocket dashboard updates backed by Redis Pub/Sub without polling, automatic incident lifecycle tracking, and Google Gemini AI integration for intelligent latency diagnostics and health summaries.",
+      technologies: [
+        "Next.js 15",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Redis",
+        "BullMQ",
+        "Socket.io",
+        "Docker",
+        "Gemini AI",
+        "Tailwind CSS",
+        "TanStack Query",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://pulse-watch-hq.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Ayush4569/PulseWatch",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
+      title: "Snipnote",
+      href: "https://snipnote-v1.vercel.app",
+      dates: "Jan 2026",
+      active: true,
+      description:
+        "A full-stack AI platform that delivers instant, structured PDF summaries using LLM-driven prompts. Features secure cookie-based JWT authentication, React Query caching to eliminate redundant network calls, and Razorpay subscription billing for production readiness.",
       technologies: ["Next.js", "React.js", "Tailwind CSS", "Redux", "Node.js", "Express.js", "Prisma", "Tanstack query", "Docker", "Typescript", "Zod", "Gemini AI SDK", "Shadcn UI"],
       links: [
         {
@@ -118,7 +177,7 @@ export const DATA = {
     {
       title: "Notecraft",
       href: "https://app.notecraft.tech",
-      dates: "April 2025 - July 2025",
+      dates: "Aug 2025",
       active: true,
       description:
         "Notecraft is a modern, minimal, and AI-assisted note-taking platform inspired by Notion,designed with a full product mindset, not just as a CRUD project. It offers real-time document management, AI-powered formatting, secure file uploads, subscription billing, and production-grade system architecture including caching,rate limiting and infra based devops with ci/cd integration.",
