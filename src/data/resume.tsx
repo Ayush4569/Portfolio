@@ -176,7 +176,7 @@ export const DATA = {
     },
     {
       title: "Notecraft",
-      href: "https://app.notecraft.tech",
+      href: "https://notecraft-mu.vercel.app",
       dates: "Aug 2025",
       active: true,
       description:
@@ -185,44 +185,12 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://app.notecraft.tech",
+          href: "https://notecraft-mu.vercel.app",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
           href: "https://github.com/Ayush4569/Notecraft",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
-    {
-      title: "Edunext",
-      href: "https://github.com/Ayush4569/EduNext",
-      dates: "March 2025",
-      active: true,
-      description:
-        "EduNext is a modern and dynamic Learning Management System (LMS) designed to empower educators and learners alike. With an intuitive interface and powerful features, EduNext enables teachers to create and share both free and paid courses seamlessly while providing students with an engaging learning experience.",
-      technologies: [
-        "React",
-        "Tailwind CSS",
-        "Shadcn",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Multer",
-        "AWS S3",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://edunext-frontend.vercel.app",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Ayush4569/EduNext",
           icon: <Icons.github className="size-3" />,
         },
       ],
